@@ -42,9 +42,8 @@ export const pages = [
     path,
     title === 'Home' ? 'Mechanical Engineering Portfolio' : title,
     description,
-    'insight',
   ]),
-  ...projects.map((p) => [pathOf(p), p.title, p.summary, p.cover[0]]),
+  ...projects.map((p) => [pathOf(p), p.title, p.summary, ...p.cover]),
 ]
 
 function Header({ path }: { path: string }) {
