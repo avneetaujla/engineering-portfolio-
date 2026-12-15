@@ -202,55 +202,50 @@ function Fit() {
         ))}
       </div>
       <svg
-        viewBox="0 0 600 246"
+        viewBox="0 0 600 306"
         role="img"
-        aria-label="Conceptual cross-section of a boss and holder with exaggerated clearance"
+        aria-label="Cross-section of the upright metal boss in the printed holder. Clearance is exaggerated."
       >
         <defs>
-          <pattern
-            id="cut"
-            width="9"
-            height="9"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(40)"
-          >
-            <path d="M0 0V9" stroke="#8b9aa3" strokeWidth="1.4" />
+          <pattern id="cut" width="9" height="9" patternUnits="userSpaceOnUse"
+            patternTransform="rotate(40)">
+            <rect width="9" height="9" fill="#ddf3e5" />
+            <path d="M0 0V9" stroke="#399261" strokeWidth="1.4" />
           </pattern>
         </defs>
         <path
-          d={
-            'M154 100H' +
-            (248 - gap) +
-            'V182H' +
-            (352 + gap) +
-            'V100H446V217H154Z'
-          }
-          stroke="#27343e"
-          strokeWidth="2"
-          fill="url(#cut)"
+          d={`M196 173H${262 - gap}V236H${338 + gap}V173H404V282H196Z`}
+          stroke="#195e3a" strokeWidth="2" fill="url(#cut)"
         />
-        <path
-          d="M221 45H379V78H352V175H248V78H221Z"
-          fill="#ed531e"
-          fillOpacity=".8"
-          stroke="#bb3c11"
-          strokeWidth="1.5"
-        />
-        <path stroke="#536168" strokeDasharray="12 3 2 3" d="M300 15V230" />
-        <path d="M115 70H175L200 139M334 64H475" fill="none" stroke="#404e56" />
-        <text x="42" y="76">
-          Holder
-        </text>
-        <text x="483" y="70">
-          Boss
-        </text>
+        <path d="M262 62H338V235H262Z" fill="#bfc5c7" stroke="#3e4549" strokeWidth="1.5" />
+        <rect x="203" y="42" width="194" height="20" rx="3" fill="#42484d" />
+        <path d="M224 43V61M249 43V61M351 43V61M376 43V61"
+          stroke="#eee" strokeDasharray="5 3" />
+        {gap < 0 && (
+          <g fill="#e54e13">
+            <rect x="262" y="173" width={-gap} height="63" />
+            <rect x={338 + gap} y="173" width={-gap} height="63" />
+          </g>
+        )}
+        <path stroke="#536168" strokeDasharray="12 3 2 3" d="M300 23V294" />
+        <path d="M140 221H226M328 120H453M393 52H453" fill="none" stroke="#404e56" strokeWidth="1.5" />
+        <g fill="#ed531e">
+          <circle cx="226" cy="221" r="4" />
+          <circle cx="328" cy="120" r="4" />
+          <circle cx="393" cy="52" r="4" />
+        </g>
+        <g fontSize="19" fill="#151719">
+          <text x="130" y="227" textAnchor="end">PLA holder</text>
+          <text x="464" y="126">Metal boss</text>
+          <text x="464" y="58">Top plate</text>
+        </g>
       </svg>
       <figcaption aria-live="polite">
         {
           [
-            'Interference made the guide difficult to insert.',
-            'Too much clearance allowed the guide to shift.',
-            'The accepted fit allowed the guide to slide into position.',
+            'The first fit made the boss difficult to insert.',
+            'Excess clearance allowed the boss to move sideways.',
+            'The boss slid into position without binding or excess play.',
           ][i]
         }{' '}
         <small>Clearance exaggerated</small>

@@ -36,8 +36,8 @@ export const projects: Project[] = [
       'The formed panel with two areas of damage circled. The detail views enlarge the same photograph.',
     ],
     summary:
-      'Two sheet-metal tear-offs cost 35+ hours of die repair and three missed production runs. I led the design and installation of a vision system to catch split panels inside the press.',
-    role: 'I took the inspection from feasibility trials to installation with maintenance. I worked on camera placement, lighting, PLC triggering, HMI controls and validation.',
+      'Two sheet-metal tear-offs cost 35+ hours of die repair and three missed production runs. I designed a vision system to detect splits in stamped panels before the next press stroke.',
+    role: 'I designed the system and planned the installation. I also trained the vision model and validated it on 30 test panels. Toyota’s maintenance team integrated the system with the press.',
     tools: ['Cognex IS8912', 'Edge Learning', 'TOYOPUC PLC', 'HMI'],
     stat: ['30/30', 'test panels classified correctly'],
     sections: [
@@ -53,7 +53,7 @@ export const projects: Project[] = [
       ],
       [
         'Keeping the view consistent',
-        'I worked with maintenance to mount the Cognex IS8912 on the moving ram and used the robot cup-alignment point in the press sequence to trigger image capture. Ambient light caused missed splits during trials. Two dedicated LEDs made the inspection area repeatable. I added lighting controls at the operator panel and remote camera access.',
+        'I chose a ram-mounted Cognex IS8912 and timed image capture to robot cup alignment, when the open die gives the camera a clear view of the panel. Early trials missed splits under ambient light, so I specified two dedicated LEDs for consistent illumination.',
         [
           [
             'press',
@@ -63,11 +63,11 @@ export const projects: Project[] = [
       ],
       [
         'A separate test set',
-        'I trained the model on 20 good and 20 defective images. On a separate set of 15 good and 15 defective panels it identified every tested split, with no false positives. Those results describe this test set. Production accuracy over a longer run still needed monitoring.',
+        'I trained the model on 20 good and 20 defective images. On a separate set of 15 good and 15 defective panels it identified every tested split, with no false positives.',
       ],
       [
-        'Handover',
-        'The camera, trigger, operator controls and remote access were working at handover. I documented the remaining step of linking a split result to an automatic cycle stop.',
+        'Installation on the press',
+        'I designed the inspection sequence and planned the hardware layout. Toyota’s maintenance team installed the camera and lights and integrated the system with the press controls. The TOYOPUC PLC triggers image capture. Operators can adjust the lighting from the HMI, and the camera is accessible remotely.',
       ],
     ],
   },
@@ -135,11 +135,17 @@ export const projects: Project[] = [
     sections: [
       [
         'What had to stay fixed',
-        'Cambridge needed references for conveyor fronts, sides and guides. Woodstock needed both sides of its part table. I kept the mounting locations fixed and changed the guides that located each part.',
+        'Cambridge needed references for conveyor fronts, sides and guides. Woodstock needed both sides of its part table. I kept the mounting locations fixed and changed the guides that located each part. An upright metal boss slides into the printed holder and carries the guide on a four-hole mounting plate.',
+        [
+          [
+            'teaching-boss',
+            'Reconstruction of the metal boss seated in the green PLA holder and the empty holder. Dimensions are approximate.',
+          ],
+        ],
       ],
       [
         'A sliding fit took three prints',
-        'The boss locates in the bore and the guide slides into the open slot. I widened both after the first print was too tight. The second print had too much play. The third print let the guide slide into position while keeping the boss located.',
+        'The boss was hard to remove from the first holder. I widened the bore and slot, then reduced both clearances after the second print allowed too much side-to-side movement. On the third print the boss slid into place without binding.',
         [
           ['tight', 'First print, red PLA. The guide was hard to remove.'],
           [
